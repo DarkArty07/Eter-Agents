@@ -27,7 +27,7 @@ def _truncate(text: str, max_len: int = MAX_PREVIEW) -> str:
     if not text:
         return "(vacío)"
     # Reemplazar newlines para que sea una sola línea
-    clean = text.replace("\n", "↵").strip()
+    clean = text.strip().replace("\n", "↵")
     if len(clean) > max_len:
         return clean[:max_len - 3] + "..."
     return clean
